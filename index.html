@@ -22,6 +22,21 @@ body{font-family:"Newsreader",Georgia,"Palatino Linotype",serif;color:var(--ink)
 .slide{position:absolute;inset:0;display:none;flex-direction:column;padding:44px 72px 70px}
 .slide.on{display:flex}
 @keyframes sube{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes entraBlur{from{opacity:0;filter:blur(10px);transform:translateY(-8px)}to{opacity:1;filter:blur(0);transform:none}}
+@keyframes entraScale{from{opacity:0;transform:scale(.86)}to{opacity:1;transform:scale(1)}}
+@keyframes entraFade{from{opacity:0}to{opacity:1}}
+#overview{position:fixed;inset:0;background:rgba(245,242,234,.985);z-index:40;display:none;
+  padding:48px 56px;overflow:auto;font-family:"Newsreader",Georgia,serif}
+#overview.on{display:block}
+#overview h4{font-family:"JB Mono",monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:22px;font-weight:400}
+#overview .rejilla{display:grid;grid-template-columns:repeat(4,1fr);gap:10px 18px}
+#overview .it{display:flex;gap:10px;align-items:baseline;padding:8px 6px;cursor:pointer;
+  border-top:1px solid var(--rule);text-align:left;background:none;border-left:0;border-right:0;border-bottom:0;
+  font:inherit;color:var(--soft)}
+#overview .it:hover{background:rgba(168,67,31,.07)}
+#overview .it b{font-family:"JB Mono",monospace;font-size:11px;color:var(--rust);font-weight:400;flex:none}
+#overview .it span{font-size:15px;line-height:1.25}
 [data-step]{transition:opacity .42s cubic-bezier(.2,.7,.3,1),transform .42s cubic-bezier(.2,.7,.3,1)}
 .oculto{opacity:0;transform:translateY(10px);pointer-events:none}
 #pasoInd{position:fixed;right:14px;bottom:26px;font-family:"JB Mono",monospace;font-size:10px;
@@ -646,8 +661,13 @@ let actual=0;
 function animar(s){
   [...s.children].forEach((e,i)=>{
     if(e.classList.contains('pie')||e.classList.contains('head'))return;
+    const tag=e.tagName;
+    let nombre='sube', dur=.5;
+    if(tag==='H1'||tag==='H2'){nombre='entraBlur';dur=.62}
+    else if(e.querySelector('.num,.dato')||e.classList.contains('num')){nombre='entraScale';dur=.55}
+    else if(tag==='DIV'&&(e.querySelector('svg')||e.querySelector('table'))){nombre='entraFade';dur=.7}
     e.style.animation='none'; void e.offsetWidth;
-    e.style.animation=`sube .5s cubic-bezier(.2,.7,.3,1) ${Math.min(i,6)*70}ms both`;
+    e.style.animation=`${nombre} ${dur}s cubic-bezier(.2,.7,.3,1) ${Math.min(i,6)*70}ms both`;
   });
   s.querySelectorAll('[data-count]').forEach(e=>contar(e));
 }
@@ -697,6 +717,8 @@ function retroceder(){
 }
 addEventListener('keydown',e=>{
   const k=e.key;
+  if(e.target.tagName==='INPUT')return;   // el slider maneja sus flechas
+  if(k==='o'||k==='O'){e.preventDefault();toggleOverview();return}
   if(k==='ArrowRight'||k===' '||k==='PageDown'){e.preventDefault();avanzar()}
   else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();retroceder()}
   else if(k==='Home')ir(0); else if(k==='End')ir(slides.length-1,true,9999);
@@ -985,6 +1007,24 @@ scatter('figHR', D.est.x, D.est.y, D.est.c,
   [0.05,1,10].forEach(v=>tx(s,X(v),H-mb+18,v,'tick','middle'));
   tx(s,(W-ml)/2+ml,H-8,'distance (log scale) — red: R · green/blue: nearest star','tick','middle');
 })();
+
+/* ---------- vista general (tecla O) ---------- */
+const ov=document.createElement('div');
+ov.id='overview';
+ov.innerHTML='<h4>Overview — click to jump · O to close</h4><div class="rejilla"></div>';
+document.body.appendChild(ov);
+const rej=ov.querySelector('.rejilla');
+slides.forEach((s,i)=>{
+  const h=s.querySelector('h1')||s.querySelector('h2');
+  const b=document.createElement('button');
+  b.className='it';
+  b.innerHTML='<b>'+String(i+1).padStart(2,'0')+'</b><span></span>';
+  b.querySelector('span').textContent=h?h.innerText.replace(/\s+/g,' ').trim():'—';
+  b.onclick=()=>{ov.classList.remove('on'); ir(i,true,1)};
+  rej.appendChild(b);
+});
+function toggleOverview(){ ov.classList.toggle('on'); }
+ov.addEventListener('click',e=>{ if(e.target===ov) ov.classList.remove('on'); });
 
 const m=location.hash.match(/#\/(\d+)(?:\/(\d+))?/); ir(m?+m[1]-1:0,false,m&&m[2]?+m[2]:1);
 addEventListener('hashchange',()=>{const h=location.hash.match(/#\/(\d+)(?:\/(\d+))?/);
