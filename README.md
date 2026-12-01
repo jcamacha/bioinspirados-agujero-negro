@@ -1,0 +1,21 @@
+# Can a black hole find structure?
+
+Slides for the final presentation of **Algoritmos Bioinspirados** (ESCOM-IPN, group 5BM1).
+
+We applied Hatamlou's black hole algorithm to two real catalogues — exoplanets and stars — and
+compared it against a genetic algorithm, particle swarm optimisation and k-means.
+
+**Live:** https://jcamacha.github.io/bioinspirados-agujero-negro/
+
+## Controls
+
+| Key | Action |
+|---|---|
+| → / Space | next slide |
+| ← | previous slide |
+| F | fullscreen |
+| Home / End | first / last |
+
+Slides 9, 14 and 16 are interactive: a horizon slider, a cluster explorer and a sortable table.
+
+Everything is in `index.html`: fonts, data and figures are inlined, so it works offline.
