@@ -690,6 +690,13 @@ function pintarPasos(s,pp){
   const n=maxPasos(s), ind=document.getElementById('pasoInd');
   if(n){ ind.textContent='step '+pp+' / '+n; ind.classList.add('on'); } else { ind.classList.remove('on'); }
 }
+function dispararEntradas(s){
+  if(QUIETO) return;
+  s.querySelectorAll('animate[data-entrada]').forEach(a=>{
+    const t=parseFloat(a.getAttribute('data-entrada')||'0');
+    setTimeout(()=>{ try{ a.beginElement(); }catch(e){} }, t*1000);
+  });
+}
 function marcarBarra(){
   const n=maxPasos(slides[actual])||1;
   const frac=(paso-1)/n;
@@ -702,7 +709,7 @@ function ir(i,push=true,p=1){
   paso = p===9999 ? Math.max(1,n) : Math.min(p,Math.max(1,n));
   pintarPasos(slides[i],paso); marcarBarra();
   if(push) history.replaceState(null,'','#/'+(i+1)+(n?'/'+paso:''));
-  animar(slides[i]);
+  animar(slides[i]); dispararEntradas(slides[i]);
 }
 function avanzar(){
   const s=slides[actual], n=maxPasos(s);
@@ -728,6 +735,7 @@ function escalar(){const s=Math.min(innerWidth/1600,innerHeight/900);document.do
 addEventListener('resize',escalar); escalar();
 
 const NS='http://www.w3.org/2000/svg';
+const QUIETO=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const el=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e};
 const tx=(p,x,y,t,c,an)=>{const e=el('text',{x,y,class:c||'tick','text-anchor':an||'start'});e.textContent=t;p.appendChild(e);return e};
 const COLORES=['#a8431f','#33566b','#6f6a35','#8a6a2f','#7a4a5e','#4f6b57','#9a7b3f'];
@@ -743,7 +751,18 @@ const COLORES=['#a8431f','#33566b','#6f6a35','#8a6a2f','#7a4a5e','#4f6b57','#9a7
     const x=cx+dx,y=cy+dy,r=Math.hypot(dx,dy),ux=dx/r,uy=dy/r;
     const ex=cx+ux*52,ey=cy+uy*52, mx=(x+ex)/2-uy*46,my=(y+ey)/2+ux*46;
     s.appendChild(el('path',{d:`M${x},${y} Q${mx},${my} ${ex},${ey}`,fill:'none',stroke:'#a8431f','stroke-width':.9,opacity:.55}));
-    s.appendChild(el('circle',{cx:x,cy:y,r:i%3===0?3.4:2.4,fill:'#a8431f'}));
+    const est=el('circle',{cx:x,cy:y,r:i%3===0?3.4:2.4,fill:'#a8431f'});
+    if(!QUIETO){
+      const hacia=el('animateTransform',{attributeName:'transform',type:'translate',
+        values:`0 0; ${(-ux*46).toFixed(1)} ${(-uy*46).toFixed(1)}; 0 0`,
+        dur:'11s', begin:`${(i*0.9).toFixed(1)}s`, repeatCount:'indefinite',
+        calcMode:'spline', keyTimes:'0;0.5;1', keySplines:'0.4 0 0.6 1;0.4 0 0.6 1'});
+      est.appendChild(hacia);
+      const op=el('animate',{attributeName:'opacity',values:'1;0.25;1',dur:'11s',
+        begin:`${(i*0.9).toFixed(1)}s`, repeatCount:'indefinite'});
+      est.appendChild(op);
+    }
+    s.appendChild(est);
   });
   tx(s,cx,cy+205,'EVENT HORIZON','tick','middle');
 })();
@@ -756,7 +775,18 @@ const COLORES=['#a8431f','#33566b','#6f6a35','#8a6a2f','#7a4a5e','#4f6b57','#9a7
   [[-160,-90],[-100,120],[70,-140],[150,-70],[160,90],[-30,160]].forEach(([dx,dy],i)=>{
     const x=cx+dx,y=cy+dy,r=Math.hypot(dx,dy),ux=dx/r,uy=dy/r, ex=cx+ux*44,ey=cy+uy*44;
     s.appendChild(el('line',{x1:x,y1:y,x2:ex,y2:ey,stroke:'#a8431f','stroke-width':.9,opacity:.5,'stroke-dasharray':i<2?'0':'4 5'}));
-    s.appendChild(el('circle',{cx:x,cy:y,r:3,fill:i<2?'none':'#a8431f',stroke:i<2?'#a8431f':'none','stroke-width':1}));
+    const estrella=el('circle',{cx:x,cy:y,r:3,fill:i<2?'none':'#a8431f',stroke:i<2?'#a8431f':'none','stroke-width':1});
+    if(!QUIETO && i>=2){
+      // cae hacia el centro y se desvanece al cruzar el horizonte; luego reaparece
+      const retraso=(i-2)*1.4;
+      estrella.appendChild(el('animateTransform',{attributeName:'transform',type:'translate',
+        values:`0 0; ${(-ux*(r-34)).toFixed(1)} ${(-uy*(r-34)).toFixed(1)}; 0 0`,
+        dur:'8.4s', begin:`${retraso}s`, repeatCount:'indefinite', keyTimes:'0;0.72;1',
+        calcMode:'spline', keySplines:'0.3 0 0.7 1;0 0 1 1'}));
+      estrella.appendChild(el('animate',{attributeName:'opacity',values:'1;1;0;0;1',
+        dur:'8.4s', begin:`${retraso}s`, repeatCount:'indefinite', keyTimes:'0;0.6;0.73;0.95;1'}));
+    }
+    s.appendChild(estrella);
   });
   s.appendChild(el('line',{x1:cx+84,y1:cy-84,x2:cx+150,y2:cy-150,stroke:'#8a8172','stroke-width':.8}));
   tx(s,cx+154,cy-152,'horizon','lbl'); tx(s,cx+154,cy-136,'of events','tick');
@@ -863,8 +893,20 @@ scatter('figHR', D.est.x, D.est.y, D.est.c,
   s.appendChild(el('line',{x1:ml,y1:H-mb,x2:W-mr,y2:H-mb,stroke:'#191510','stroke-width':1}));
   casos.forEach((c,i)=>{
     const x=ml+40+i*150, w=54;
-    s.appendChild(el('rect',{x, y:Y(c.got), width:w, height:Y(0)-Y(c.got), fill:'#a8431f', opacity:.85}));
-    s.appendChild(el('rect',{x:x+w+14, y:Y(c.azar), width:w, height:Y(0)-Y(c.azar), fill:'#b9b0a0'}));
+    const b1=el('rect',{x, y:Y(c.got), width:w, height:Y(0)-Y(c.got), fill:'#a8431f', opacity:.85});
+    const b2=el('rect',{x:x+w+14, y:Y(c.azar), width:w, height:Y(0)-Y(c.azar), fill:'#b9b0a0'});
+    if(!QUIETO){
+      [[b1,Y(c.got),0.0],[b2,Y(c.azar),0.18]].forEach(([b,yf,ret])=>{
+        const alto=Y(0)-yf;
+        [['height',String(Y(0)-yf),'0'],['y',String(yf),String(Y(0))]].forEach(([attr,to,from])=>{
+          const a=el('animate',{attributeName:attr,from,to,dur:'0.85s',begin:'indefinite',
+            fill:'freeze',calcMode:'spline',keyTimes:'0;1',keySplines:'0.2 0.7 0.3 1'});
+          a.setAttribute('data-entrada',String(ret));
+          b.appendChild(a);
+        });
+      });
+    }
+    s.appendChild(b1); s.appendChild(b2);
     tx(s,x+w/2,Y(c.got)-8,c.got.toFixed(2),'lbl','middle');
     tx(s,x+w+14+w/2,Y(c.azar)-8,c.azar.toFixed(2),'tick','middle');
     const e1=Y(c.got-c.sd), e2=Y(c.got+c.sd);
@@ -998,7 +1040,15 @@ scatter('figHR', D.est.x, D.est.y, D.est.c,
   s.appendChild(el('line',{x1:ml,y1:H-mb,x2:W-mr,y2:H-mb,stroke:'#191510','stroke-width':1}));
   casos.forEach((c,i)=>{
     const y=mt+22+i*74;
-    s.appendChild(el('line',{x1:X(c.R),y1:y-14,x2:X(c.dmin),y2:y-14,stroke:'#c9c2b3','stroke-width':1}));
+    const barra=el('line',{x1:X(c.R),y1:y-14,x2:X(c.dmin),y2:y-14,stroke:'#c9c2b3','stroke-width':1});
+    if(!QUIETO){
+      const a=el('animate',{attributeName:'x2',from:String(X(c.R)),to:String(X(c.dmin)),
+        dur:'0.9s', begin:'indefinite', fill:'freeze', calcMode:'spline',
+        keyTimes:'0;1', keySplines:'0.2 0.7 0.3 1'});
+      a.setAttribute('data-entrada',String(i*0.25));
+      barra.appendChild(a);
+    }
+    s.appendChild(barra);
     s.appendChild(el('circle',{cx:X(c.R),cy:y-14,r:5,fill:'#a8431f'}));
     s.appendChild(el('circle',{cx:X(c.dmin),cy:y-14,r:5,fill:c.ok?'#4f6b57':'#33566b'}));
     tx(s,ml-10,y-10,c.n,'tick','end');
