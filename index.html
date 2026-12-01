@@ -14,10 +14,10 @@
   --paper-2:#E0A185;        /* segundo tono, para bloques */
   --ink:#1B0F07;
   --soft:#2A180C;
-  --muted:#4F2E1D;
+  --muted:#452716;
   --rule:rgba(27,15,7,.26);
   --rule-soft:rgba(27,15,7,.14);
-  --acento:#17384D;         /* azul profundo: el acento nuevo */
+  --acento:#123040;         /* azul profundo: el acento nuevo */
   --claro:#FBE9DC;
   --s:1;
 }
@@ -83,7 +83,7 @@ h3{font-size:27px;font-weight:600;letter-spacing:-.005em;margin-bottom:6px}
 .cap{font-family:"JB Mono",Consolas,monospace;font-size:13px;color:var(--muted);
      letter-spacing:.03em;margin-top:8px;line-height:1.4}
 svg{display:block;overflow:visible}
-.tick{font-family:"JB Mono",Consolas,monospace;font-size:12.5px;fill:#4F2E1D;letter-spacing:.04em}
+.tick{font-family:"JB Mono",Consolas,monospace;font-size:12.5px;fill:#452716;letter-spacing:.04em}
 .lbl{font-family:"JB Mono",Consolas,monospace;font-size:14px;fill:var(--soft);letter-spacing:.06em}
 
 table{width:100%;border-collapse:collapse}
@@ -174,7 +174,7 @@ button.accion:hover{background:var(--ink);color:var(--paper)}
 
 #barra{position:absolute;left:0;bottom:0;height:3px;background:var(--acento);width:0;transition:width .18s}
 #pista{position:fixed;right:14px;bottom:8px;font-family:"JB Mono",monospace;
-       font-size:11px;color:#8a5a40;letter-spacing:.1em;user-select:none}
+       font-size:11px;color:#f0d9c8;letter-spacing:.1em;user-select:none}
 #pasoInd{position:fixed;right:14px;bottom:24px;font-family:"JB Mono",monospace;font-size:11px;
          color:var(--acento);letter-spacing:.14em;user-select:none;opacity:0;transition:opacity .2s}
 #pasoInd.on{opacity:1}
@@ -916,6 +916,7 @@ function dispararEntradas(s){
   });
 }
 function ir(i,push=true,p=1){
+  if(window.__pararTodo) window.__pararTodo();
   i=Math.max(0,Math.min(slides.length-1,i));
   slides[actual].classList.remove('on'); slides[i].classList.add('on'); actual=i;
   const n=maxPasos(slides[i]);
@@ -1304,7 +1305,7 @@ function simAlgoPintar(){
   cod.innerHTML=LINEAS.map((l,i)=>{
     const on=i===algo.fase || (i===3&&algo.fase===4);
     return `<div style="padding:2px 8px;border-left:3px solid ${on?'#17384D':'transparent'};
-      background:${on?'rgba(23,56,77,.14)':'none'};color:${on?'#1B0F07':'#68402A'}">${l.replace(/ /g,'&nbsp;')}</div>`;
+      background:${on?'rgba(18,48,64,.14)':'none'};color:${on?'#1B0F07':'#452716'}">${l.replace(/ /g,'&nbsp;')}</div>`;
   }).join('');
   document.getElementById('simIter').textContent=algo.it;
   document.getElementById('simCoste').textContent=algo.bhF.toFixed(1);
@@ -1486,7 +1487,7 @@ function simCuaReiniciar(){
 }
 function cuaPintar(){
   const s=document.getElementById('simCuatro'); if(!s)return;
-  const W=1400,H=470, ml=64,mr=150,mt=18,mb=46;
+  const W=1400,H=430, ml=64,mr=150,mt=16,mb=44;
   s.innerHTML='';
   const cur=D.curvas.exo, n=cur.bha.length;
   const X=i=>ml+(i/(n-1))*(W-ml-mr);
@@ -1535,7 +1536,7 @@ function simFixReiniciar(){
 }
 function fixPintar(){
   const s=document.getElementById('simFix'); if(!s)return;
-  const W=1400,H=440, ml=64,mr=190,mt=16,mb=44;
+  const W=1400,H=400, ml=64,mr=180,mt=14,mb=42;
   s.innerHTML='';
   const d=D.fix.exo, n=d.antes.length;
   const X=i=>ml+(i/(n-1))*(W-ml-mr);
@@ -1570,6 +1571,18 @@ document.getElementById('fixCorre').onclick=e=>{
   },60);
 };
 document.getElementById('fixRein').onclick=simFixReiniciar;
+
+/* ───────── freno general ───────── */
+/* Corre al cambiar de diapositiva: sin esto una simulacion sigue viva fuera de pantalla. */
+window.__pararTodo=function(){
+  const f=(t,b)=>{ if(t){clearInterval(t); const e=document.getElementById(b); if(e)e.textContent='run';} return null; };
+  algoTimer=f(algoTimer,'simCorre');
+  d3Timer=f(d3Timer,'d3Corre');
+  SIMEXO.corre=f(SIMEXO.corre,'exoCorre');
+  SIMEST.corre=f(SIMEST.corre,'estCorre');
+  cua.timer=f(cua.timer,'cuaCorre');
+  fix.timer=f(fix.timer,'fixCorre');
+};
 
 /* ───────── arranque ───────── */
 /* se dibujan todas una vez para que el PDF las capture con contenido */
