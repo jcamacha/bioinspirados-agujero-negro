@@ -7,17 +7,32 @@ compared it against a genetic algorithm, particle swarm optimisation and k-means
 
 **Live:** https://jcamacha.github.io/bioinspirados-agujero-negro/
 
+## One file, two languages
+
+`index.html` carries all 29 slides in Spanish and English. Spanish is the base text of the HTML;
+every translatable element keeps its English version in `data-en`, and the button in the bottom bar
+flips between the two. The choice is remembered in `localStorage`.
+
+- Opens in English by default. For Spanish: `?lang=es`.
+- Direct link to one slide: `#d12`.
+
 ## Controls
 
 | Key | Action |
 |---|---|
-| → / Space | next slide |
-| ← | previous slide |
-| F | fullscreen |
+| → / Space / PageDown | next slide |
+| ← / PageUp | previous slide |
 | Home / End | first / last |
-| O | overview: click any slide to jump |
+| F | fullscreen |
+| L | switch language |
+| wheel / swipe | also advances |
 
-Slides 6, 7, 10, 13, 18 and 21 reveal their content in steps: press → to advance inside a slide.
-Slides 10, 15 and 17 are interactive: a horizon slider, a cluster explorer and a sortable table.
+Slides 9 and 10 run the algorithm live (Run / One step / Reset). Slide 11 has the horizon slider,
+slide 13 switches between raw, logarithm and standardised, and slide 21 compares the curves of the
+four methods.
 
-Everything is in `index.html`: fonts, data and figures are inlined, so it works offline.
+## It does not start without internet
+
+Three.js and the typefaces come from a CDN. On a connected machine there is no problem, but in a room
+with no network the engine never starts and you only see the text over a black background. To present
+without dependencies, inline `three.module.js` and the fonts into the file.
