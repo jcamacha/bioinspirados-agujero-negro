@@ -133,43 +133,6 @@ input[type=range]{width:100%;accent-color:var(--gold);height:44px}
  </div>
 </section>
 
-<section class="slide" data-scene="catalogs" data-lay="L" data-sec="Datos" data-sec-en="Data">
- <div class="tx">
-  <p class="sec" data-en="Two catalogs">Dos catálogos</p>
-  <h2 data-en="Two real skies, with no labels in sight">Dos cielos reales, sin etiquetas a la vista</h2>
-  <div class="big"><div class="bl"><b data-count="6473">0</b><span data-en="confirmed exoplanets in the NASA Exoplanet Archive">exoplanetas confirmados en NASA Exoplanet Archive</span></div><div class="g"><b data-count="119627">0</b><span data-en="stars in the HYG catalog">estrellas en el catálogo HYG</span></div></div>
-  <p data-en="From each catalog we use <b>1,500</b> objects: planets with all six orbital parameters measured, and stars with a clean spectral class and complete astrometry.">De cada catálogo usamos <b>1 500</b> objetos: planetas con los seis parámetros orbitales medidos y estrellas con clase espectral limpia y astrometría completa.</p>
-  <p data-en="We chose them because both are public, carry no labels, and already have an exact method to compare against.">Los elegimos porque ambos son públicos, no traen etiquetas y ya existe un método exacto con el cual comparar.</p>
- </div>
-</section>
-
-<section class="slide" data-scene="metrics" data-lay="L" data-sec="Métricas" data-sec-en="Metrics">
- <div class="tx">
-  <p class="sec" data-en="How we measure">Cómo medimos</p>
-  <h2 data-en="Two metrics: one the algorithm sees, one it never does">Dos métricas: una que el algoritmo ve y otra que no</h2>
-  <div class="eq"><span><b>SSE</b> = Σ<sub><i>j</i></sub> Σ<sub><i>x</i>∈<i>C<sub>j</sub></i></sub> ‖<i>x</i> − <i>μ<sub>j</sub></i>‖²</span><small data-en="lower is better">menor es mejor</small></div>
-  <p data-en="<b>SSE</b>: the sum of squared distances from each point to its center; they are the lines in the scene.">
-<b>SSE</b>: suma de las distancias al cuadrado de cada punto a su centro; son las líneas de la escena.</p>
-  <p data-en="<b>Purity</b>: in each cluster we count the majority class, add them up and divide by the total. Chance gives 0.35 with four classes and 0.28 with seven."><b>Pureza</b>: en cada grupo contamos la clase mayoritaria, sumamos y dividimos entre el total. Al azar da 0.35 con cuatro clases y 0.28 con siete.</p>
-  <p class="quote" data-en="SSE can always go down. Purity only goes up if the structure is real.">El SSE siempre puede bajar. La pureza solo sube si la estructura es real.</p>
-  <p class="note" data-en="The algorithm never sees the labels; purity is computed at the end, as an exam.">El algoritmo nunca ve las etiquetas; la pureza se calcula al final, como examen.</p>
- </div>
-</section>
-
-<section class="slide" data-scene="dims" data-lay="L" data-sec="Por qué no Iris" data-sec-en="Why not Iris">
- <div class="tx">
-  <p class="sec" data-en="Why not Iris or Wine">Por qué no Iris o Wine</p>
-  <h2 data-en="Real problems, at a size that matters">Problemas de verdad, en un tamaño que importa</h2>
-  <ul class="pl">
-   <li data-en="The usual benchmarks range from 12 to 54 dimensions; ours have 24 and 28.">Los benchmarks habituales van de 12 a 54 dimensiones; los nuestros tienen 24 y 28.</li>
-   <li data-en="Their labels come from physics, not from a spreadsheet.">Sus etiquetas vienen de la física, no de una hoja de cálculo.</li>
-   <li data-en="If the algorithm fails here, the failure teaches something; on a benchmark it would look like a coding bug.">Si el algoritmo falla aquí, el fallo enseña algo; en un benchmark parecería un error de programación.</li>
-   <li data-en="Both problems have a fast, exact method as a reference.">Los dos problemas tienen un método rápido y exacto como referencia.</li>
-  </ul>
-  <p class="note" data-en="The bars show the length of the vector each problem optimizes: k centers × d columns.">Las barras muestran la longitud del vector que optimiza cada problema: k centros × d columnas.</p>
- </div>
-</section>
-
 <section class="slide" data-scene="rules" data-lay="L" data-sec="Tres reglas" data-sec-en="Three rules">
  <div class="tx">
   <p class="sec" data-en="The whole algorithm">Todo el algoritmo</p>
@@ -180,20 +143,6 @@ input[type=range]{width:100%;accent-color:var(--gold);height:44px}
    <b>3</b><span data-en="A star that crosses the <b>event horizon</b> is destroyed and reborn at a random place. It is the only source of new ideas.">Una estrella que cruza el <b>horizonte de sucesos</b> se destruye y renace en un lugar aleatorio. Es la única fuente de ideas nuevas.</span>
   </div>
   <p data-en="No crossover, no mutation, no memory. Everything depends on how often a star crosses that horizon.">No hay cruce, ni mutación, ni memoria. Todo depende de con qué frecuencia una estrella cruza ese horizonte.</p>
- </div>
-</section>
-
-<section class="slide" data-scene="encoding" data-lay="L" data-sec="Codificación" data-sec-en="Encoding">
- <div class="tx">
-  <p class="sec" data-en="Encoding">Codificación</p>
-  <h2 data-en="A star is a row of numbers">Una estrella es una fila de números</h2>
-  <p data-en="Each star is a flat array of <span class=&quot;math&quot;>k × d</span> numbers: the <span class=&quot;math&quot;>k</span> centers, one after another.">Cada estrella es un arreglo plano de <span class="math">k × d</span> números: los <span class="math">k</span> centros, uno detrás de otro.</p>
-  <table>
-   <tr><th data-en="Problem">Problema</th><th>k</th><th>d</th><th data-en="Length">Longitud</th></tr>
-   <tr><td data-en="Exoplanets">Exoplanetas</td><td class="n">4</td><td class="n">6</td><td class="n">24</td></tr>
-   <tr><td data-en="Stars">Estrellas</td><td class="n">7</td><td class="n">4</td><td class="n">28</td></tr>
-  </table>
-  <p data-en="To evaluate it, the array is folded into <span class=&quot;math&quot;>k</span> rows and each point goes to its nearest center. Clusters are recomputed at every evaluation; they are never stored.">Para evaluarla, el arreglo se dobla en <span class="math">k</span> filas y cada punto se asigna al centro más cercano. Los grupos se recalculan en cada evaluación; no se guardan.</p>
  </div>
 </section>
 
@@ -228,17 +177,6 @@ input[type=range]{width:100%;accent-color:var(--gold);height:44px}
  </div>
 </section>
 
-<section class="slide" data-scene="sim2d" data-lay="L" data-sec="Simulación" data-sec-en="Simulation">
- <div class="tx">
-  <p class="sec" data-en="Interactive simulation">Simulación interactiva</p>
-  <h2 data-en="Ten stars searching for four centers">Diez estrellas buscando cuatro centros</h2>
-  <p data-en="Each color shows which black-hole center a point belongs to. The large crosses are the black hole; the faint dots are the other nine stars.">Cada color indica a qué centro del agujero negro pertenece cada punto. Las cruces grandes son el agujero negro; los puntos tenues, las otras nueve estrellas.</p>
-  <div class="ctr"><button data-act="run" aria-pressed="false">Ejecutar</button><button data-act="step" data-en="One step">Un paso</button><button data-act="reset" data-en="Reset">Reiniciar</button></div>
-  <div class="stats"><div><b data-v="it">0</b><span data-en="iteration">iteración</span></div><div><b data-v="cost">0</b><span data-en="best cost (SSE)">mejor costo (SSE)</span></div><div><b data-v="kill">0</b><span data-en="stars destroyed">estrellas destruidas</span></div></div>
-  <p class="note" data-en="Synthetic 2D data with k = 4. One iteration runs every step of the pseudocode.">Datos sintéticos en 2D con k = 4. Una iteración ejecuta todos los pasos del pseudocódigo.</p>
- </div>
-</section>
-
 <section class="slide" data-scene="sim3d" data-lay="L" data-sec="Horizonte en 3D" data-sec-en="Horizon in 3D">
  <div class="tx">
   <p class="sec" data-en="Movement and horizon">Movimiento y horizonte</p>
@@ -247,6 +185,78 @@ input[type=range]{width:100%;accent-color:var(--gold);height:44px}
   <div class="ctr"><button data-act="run" aria-pressed="true">Pausar</button><button data-act="step" data-en="One step">Un paso</button><button data-act="reset" data-en="Reset">Reiniciar</button></div>
   <div class="stats"><div><b data-v="it">0</b><span data-en="iteration">iteración</span></div><div><b data-v="r">0</b><span data-en="horizon radius">radio del horizonte</span></div><div><b data-v="in">0/8</b><span data-en="inside the horizon">dentro del horizonte</span></div></div>
   <p class="note" data-en="Drag to rotate the scene. Test function: f(x) = ‖x‖² + 0.6.">Arrastra para girar la escena. Función de prueba: f(x) = ‖x‖² + 0.6.</p>
+ </div>
+</section>
+
+<section class="slide" data-scene="paisaje" data-lay="L" data-sec="Del optimizador al clustering" data-sec-en="From optimizer to clustering">
+ <div class="tx">
+  <p class="sec" data-en="The bridge">El puente</p>
+  <h2 data-en="It works on any function. We use it to cluster.">Sirve para cualquier función; nosotros lo usamos para agrupar</h2>
+  <p data-en="The three rules know nothing about data: they move a vector of numbers and ask how good it is. That is enough to optimize a continuous function, like the landscape in this scene.">Las tres reglas no saben nada de los datos: mueven un vector de números y preguntan qué tan bueno es. Con eso basta para optimizar una función continua, como el paisaje de esta escena.</p>
+  <p data-en="We needed something else: neither catalogue carries labels. Putting the algorithm to cluster means changing two things &mdash; the vector becomes the k centers, and the function becomes the sum of distances.">Nosotros necesitábamos otra cosa: los dos catálogos no traen etiquetas. Poner el algoritmo a agrupar es cambiar dos cosas: el vector pasa a ser los k centros, y la función pasa a ser la suma de distancias.</p>
+  <p class="note" data-en="And a gain: if the vector is made of centers, the quality can be measured against the real class, which the algorithm never sees.">Y una ganancia: si el vector son centros, la calidad se puede medir contra la clase real, que el algoritmo nunca ve.</p>
+ </div>
+</section>
+
+<section class="slide" data-scene="metrics" data-lay="L" data-sec="Métricas" data-sec-en="Metrics">
+ <div class="tx">
+  <p class="sec" data-en="How we measure">Cómo medimos</p>
+  <h2 data-en="Two metrics: one the algorithm sees, one it never does">Dos métricas: una que el algoritmo ve y otra que no</h2>
+  <div class="eq"><span><b>SSE</b> = Σ<sub><i>j</i></sub> Σ<sub><i>x</i>∈<i>C<sub>j</sub></i></sub> ‖<i>x</i> − <i>μ<sub>j</sub></i>‖²</span><small data-en="lower is better">menor es mejor</small></div>
+  <p data-en="<b>SSE</b>: the sum of squared distances from each point to its center; they are the lines in the scene.">
+<b>SSE</b>: suma de las distancias al cuadrado de cada punto a su centro; son las líneas de la escena.</p>
+  <p data-en="<b>Purity</b>: in each cluster we count the majority class, add them up and divide by the total. Chance gives 0.35 with four classes and 0.28 with seven."><b>Pureza</b>: en cada grupo contamos la clase mayoritaria, sumamos y dividimos entre el total. Al azar da 0.35 con cuatro clases y 0.28 con siete.</p>
+  <p class="quote" data-en="SSE can always go down. Purity only goes up if the structure is real.">El SSE siempre puede bajar. La pureza solo sube si la estructura es real.</p>
+  <p class="note" data-en="The algorithm never sees the labels; purity is computed at the end, as an exam.">El algoritmo nunca ve las etiquetas; la pureza se calcula al final, como examen.</p>
+ </div>
+</section>
+
+<section class="slide" data-scene="catalogs" data-lay="L" data-sec="Datos" data-sec-en="Data">
+ <div class="tx">
+  <p class="sec" data-en="Two catalogs">Dos catálogos</p>
+  <h2 data-en="Two real skies, with no labels in sight">Dos cielos reales, sin etiquetas a la vista</h2>
+  <div class="big"><div class="bl"><b data-count="6473">0</b><span data-en="confirmed exoplanets in the NASA Exoplanet Archive">exoplanetas confirmados en NASA Exoplanet Archive</span></div><div class="g"><b data-count="119627">0</b><span data-en="stars in the HYG catalog">estrellas en el catálogo HYG</span></div></div>
+  <p data-en="From each catalog we use <b>1,500</b> objects: planets with all six orbital parameters measured, and stars with a clean spectral class and complete astrometry.">De cada catálogo usamos <b>1 500</b> objetos: planetas con los seis parámetros orbitales medidos y estrellas con clase espectral limpia y astrometría completa.</p>
+  <p data-en="We chose them because both are public, carry no labels, and already have an exact method to compare against.">Los elegimos porque ambos son públicos, no traen etiquetas y ya existe un método exacto con el cual comparar.</p>
+ </div>
+</section>
+
+<section class="slide" data-scene="dims" data-lay="L" data-sec="Por qué no Iris" data-sec-en="Why not Iris">
+ <div class="tx">
+  <p class="sec" data-en="Why not Iris or Wine">Por qué no Iris o Wine</p>
+  <h2 data-en="Real problems, at a size that matters">Problemas de verdad, en un tamaño que importa</h2>
+  <ul class="pl">
+   <li data-en="The usual benchmarks range from 12 to 54 dimensions; ours have 24 and 28.">Los benchmarks habituales van de 12 a 54 dimensiones; los nuestros tienen 24 y 28.</li>
+   <li data-en="Their labels come from physics, not from a spreadsheet.">Sus etiquetas vienen de la física, no de una hoja de cálculo.</li>
+   <li data-en="If the algorithm fails here, the failure teaches something; on a benchmark it would look like a coding bug.">Si el algoritmo falla aquí, el fallo enseña algo; en un benchmark parecería un error de programación.</li>
+   <li data-en="Both problems have a fast, exact method as a reference.">Los dos problemas tienen un método rápido y exacto como referencia.</li>
+  </ul>
+  <p class="note" data-en="The bars show the length of the vector each problem optimizes: k centers × d columns.">Las barras muestran la longitud del vector que optimiza cada problema: k centros × d columnas.</p>
+ </div>
+</section>
+
+<section class="slide" data-scene="encoding" data-lay="L" data-sec="Codificación" data-sec-en="Encoding">
+ <div class="tx">
+  <p class="sec" data-en="Encoding">Codificación</p>
+  <h2 data-en="A star is a row of numbers">Una estrella es una fila de números</h2>
+  <p data-en="Each star is a flat array of <span class=&quot;math&quot;>k × d</span> numbers: the <span class=&quot;math&quot;>k</span> centers, one after another.">Cada estrella es un arreglo plano de <span class="math">k × d</span> números: los <span class="math">k</span> centros, uno detrás de otro.</p>
+  <table>
+   <tr><th data-en="Problem">Problema</th><th>k</th><th>d</th><th data-en="Length">Longitud</th></tr>
+   <tr><td data-en="Exoplanets">Exoplanetas</td><td class="n">4</td><td class="n">6</td><td class="n">24</td></tr>
+   <tr><td data-en="Stars">Estrellas</td><td class="n">7</td><td class="n">4</td><td class="n">28</td></tr>
+  </table>
+  <p data-en="To evaluate it, the array is folded into <span class=&quot;math&quot;>k</span> rows and each point goes to its nearest center. Clusters are recomputed at every evaluation; they are never stored.">Para evaluarla, el arreglo se dobla en <span class="math">k</span> filas y cada punto se asigna al centro más cercano. Los grupos se recalculan en cada evaluación; no se guardan.</p>
+ </div>
+</section>
+
+<section class="slide" data-scene="sim2d" data-lay="L" data-sec="Simulación" data-sec-en="Simulation">
+ <div class="tx">
+  <p class="sec" data-en="Interactive simulation">Simulación interactiva</p>
+  <h2 data-en="Ten stars searching for four centers">Diez estrellas buscando cuatro centros</h2>
+  <p data-en="Each color shows which black-hole center a point belongs to. The large crosses are the black hole; the faint dots are the other nine stars.">Cada color indica a qué centro del agujero negro pertenece cada punto. Las cruces grandes son el agujero negro; los puntos tenues, las otras nueve estrellas.</p>
+  <div class="ctr"><button data-act="run" aria-pressed="false">Ejecutar</button><button data-act="step" data-en="One step">Un paso</button><button data-act="reset" data-en="Reset">Reiniciar</button></div>
+  <div class="stats"><div><b data-v="it">0</b><span data-en="iteration">iteración</span></div><div><b data-v="cost">0</b><span data-en="best cost (SSE)">mejor costo (SSE)</span></div><div><b data-v="kill">0</b><span data-en="stars destroyed">estrellas destruidas</span></div></div>
+  <p class="note" data-en="Synthetic 2D data with k = 4. One iteration runs every step of the pseudocode.">Datos sintéticos en 2D con k = 4. Una iteración ejecuta todos los pasos del pseudocódigo.</p>
  </div>
 </section>
 
@@ -359,13 +369,13 @@ input[type=range]{width:100%;accent-color:var(--gold);height:44px}
   <p class="sec" data-en="A fair comparison">Comparación justa</p>
   <h2 data-en="Four algorithms under the same rules">Cuatro algoritmos con las mismas reglas</h2>
   <table>
-   <tr><th data-en="Method">Método</th><th data-en="Parameters">Parámetros</th><th data-en="Gradient">Gradiente</th><th data-en="New ideas from">Ideas nuevas</th></tr>
-   <tr class="hl"><td data-en="Black hole">Agujero negro</td><td data-en="N, iterations">N, iteraciones</td><td>no</td><td data-en="random replacement">reemplazo aleatorio</td></tr>
-   <tr><td data-en="Genetic">Genético</td><td>N, p<sub>c</sub>, p<sub>m</sub></td><td>no</td><td data-en="crossover and mutation">cruce y mutación</td></tr>
-   <tr><td data-en="Particle swarm">Enjambre</td><td>N, w, c₁, c₂</td><td>no</td><td data-en="velocity and personal best">velocidad y mejor local</td></tr>
-   <tr><td>k-means</td><td>k</td><td data-en="yes">sí</td><td data-en="exact update">actualización exacta</td></tr>
+   <tr><th data-en="Method">Método</th><th data-en="Parameters">Parámetros</th><th data-en="How it advances">Cómo avanza</th></tr>
+   <tr class="hl"><td data-en="Black hole">Agujero negro</td><td data-en="N, iterations">N, iteraciones</td><td data-en="towards the best, replaced past R">hacia el mejor; reemplazo al cruzar R</td></tr>
+   <tr><td data-en="Genetic">Genético</td><td>N, p<sub>c</sub>, p<sub>m</sub></td><td data-en="crossover and mutation, elitism">cruce y mutación, élite</td></tr>
+   <tr><td data-en="Particle swarm">Enjambre</td><td>N, w, c₁, c₂</td><td data-en="velocity, personal and global best">velocidad y mejor local y global</td></tr>
+   <tr><td>k-means</td><td>k</td><td data-en="assign and average; no exploration">asignar y promediar; no explora</td></tr>
   </table>
-  <p data-en="Same representation, cost, data and budget: 15 individuals and 400 iterations; k-means until convergence. The black hole is the only one whose exploration depends on a threshold between solutions.">Misma representación, costo, datos y presupuesto: 15 individuos y 400 iteraciones; k-means hasta converger. El agujero negro es el único cuya exploración depende de un umbral entre soluciones.</p>
+  <p data-en="Same representation, cost, data and budget: 15 individuals and 400 iterations; k-means until convergence. None of the four uses derivatives: k-means gets there by exact means, not by gradient. The black hole is the only one whose exploration depends on a threshold between solutions.">Misma representación, costo, datos y presupuesto: 15 individuos y 400 iteraciones; k-means hasta converger. Ninguno de los cuatro usa derivadas: k-means llega por medias exactas, no por gradiente. El agujero negro es el único cuya exploración depende de un umbral entre soluciones.</p>
  </div>
 </section>
 
@@ -614,14 +624,20 @@ float fbm(vec2 p){float s=0.,a=.5;for(int i=0;i<5;i++){s+=a*vnoise(p);p=p*2.03+v
 
 // ---------- materiales base ----------
 const ptMats=[];
-function ptMat(size){const m=new THREE.ShaderMaterial({uniforms:{uSize:{value:size},uAlpha:{value:1},uPix:{value:1}},
+function ptMat(size,glow=1){const m=new THREE.ShaderMaterial({uniforms:{uSize:{value:size},uAlpha:{value:1},uPix:{value:1},uGlow:{value:glow}},
  vertexShader:`attribute vec3 aCol;attribute float aSize;uniform float uSize,uPix;varying vec3 vC;
- void main(){vC=aCol;vec4 mv=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*mv;gl_PointSize=min(uSize*aSize*uPix*(64./max(-mv.z,.05)),uPix*90.);}`,
- fragmentShader:`uniform float uAlpha;varying vec3 vC;void main(){float d=length(gl_PointCoord-.5);if(d>.5)discard;float a=pow(1.-d*2.,1.7);float core=smoothstep(.16,0.,d);gl_FragColor=vec4(vC*a+vec3(core)*.6*a,a*uAlpha);}`,
+ void main(){vC=aCol;vec4 mv=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*mv;gl_PointSize=min(uSize*aSize*uPix*(64./max(-mv.z,.05)),uPix*110.);}`,
+ fragmentShader:`uniform float uAlpha,uGlow;varying vec3 vC;void main(){float d=length(gl_PointCoord-.5);if(d>.5)discard;
+  float x=max(1.-d*2.,0.);
+  float body=pow(x,1.55);
+  float halo=pow(x,.9)*.30*uGlow;
+  float core=smoothstep(.24,0.,d);
+  vec3 c=vC*(body+halo)+vec3(core)*(1.55*body+.18*halo)*uGlow;
+  gl_FragColor=vec4(c,(body*.92+halo)*uAlpha);}`,
  transparent:true,depthWrite:false,blending:THREE.AdditiveBlending});ptMats.push(m);return m}
-function Pts(n,size=1){const g=new THREE.BufferGeometry();const pos=new Float32Array(n*3),col=new Float32Array(n*3).fill(1),sz=new Float32Array(n).fill(1);
+function Pts(n,size=1,glow=1){const g=new THREE.BufferGeometry();const pos=new Float32Array(n*3),col=new Float32Array(n*3).fill(1),sz=new Float32Array(n).fill(1);
  g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setAttribute('aCol',new THREE.BufferAttribute(col,3));g.setAttribute('aSize',new THREE.BufferAttribute(sz,1));
- const o=new THREE.Points(g,ptMat(size));o.frustumCulled=false;o.pos=pos;o.col=col;o.sz=sz;
+ const o=new THREE.Points(g,ptMat(size,glow));o.frustumCulled=false;o.pos=pos;o.col=col;o.sz=sz;
  o.dirty=(p=1,c=1,s=1)=>{if(p)g.attributes.position.needsUpdate=true;if(c)g.attributes.aCol.needsUpdate=true;if(s)g.attributes.aSize.needsUpdate=true};
  o.set=(i,x,y,z)=>{pos[i*3]=x;pos[i*3+1]=y;pos[i*3+2]=z};o.c=(i,c,k=1)=>{col[i*3]=c[0]*k;col[i*3+1]=c[1]*k;col[i*3+2]=c[2]*k};return o}
 const billboards=[];
@@ -650,7 +666,7 @@ function lineObj(n,color,op=.5){const g=new THREE.BufferGeometry();const p=new F
  const l=new THREE.Line(g,new THREE.LineBasicMaterial({color,transparent:true,opacity:op}));l.frustumCulled=false;l.p=p;l.dirty=()=>g.attributes.position.needsUpdate=true;return l}
 
 // ---------- etiquetas HTML ----------
-const EN={"horizonte de sucesos": "event horizon", "1 500 exoplanetas": "1,500 exoplanets", "1 500 estrellas": "1,500 stars", "centro μⱼ": "center μⱼ", "un punto de otra clase baja la pureza": "a point from another class lowers purity", "Exoplanetas": "Exoplanets", "Estrellas": "Stars", "Benchmark mayor": "Largest benchmark", "agujero negro: la mejor solución": "black hole: the best solution", "horizonte": "horizon", "R = 0.15 × mediana": "R = 0.15 × median", "R del artículo: nadie cae": "Published R: nothing falls in", "R corregido: absorción constante": "Corrected R: constant absorption", "24 números": "24 numbers", "4 filas × 6 columnas": "4 rows × 6 columns", "4 centros": "4 centers", "horizonte R": "horizon R", "Rocoso": "Rocky", "Supertierra": "Super-Earth", "Tipo Neptuno": "Neptune-like", "Gigante gaseoso": "Gas giant", "periodo": "period", "radio": "radius", "semieje": "semi-major axis", "crudo: el periodo domina": "raw: period dominates", "logaritmo": "logarithm", "estandarizado": "standardized", "más fría →": "cooler →", "más brillante ↑": "brighter ↑", "secuencia principal": "main sequence", "119 627 estrellas": "119,627 stars", "1 500 con clase limpia": "1,500 with a clean class", "300 exoplanetas": "300 exoplanets", "300 estrellas": "300 stars", "Agujero negro": "Black hole", "Genético": "Genetic", "Enjambre": "Swarm", "costo normalizado": "normalized cost", "iteraciones →": "iterations →", "Con k-means, 2014": "With k-means, 2014", "Vuelo de Lévy, 2019": "Lévy flight, 2019", "Multipoblación, 2023": "Multi-population, 2023", "Espiral logarítmica, 2024": "Logarithmic spiral, 2024", "Pausar": "Pause", "Ejecutar": "Run"};let LANG=D.lang||'en';const tr=s=>LANG==='en'&&EN[s]!==undefined?EN[s]:s;const langFx=[];
+const EN={"horizonte de sucesos": "event horizon", "1 500 exoplanetas": "1,500 exoplanets", "1 500 estrellas": "1,500 stars", "centro μⱼ": "center μⱼ", "un punto de otra clase baja la pureza": "a point from another class lowers purity", "Exoplanetas": "Exoplanets", "Estrellas": "Stars", "Benchmark mayor": "Largest benchmark", "agujero negro: la mejor solución": "black hole: the best solution", "horizonte": "horizon", "R = 0.15 × mediana": "R = 0.15 × median", "R del artículo: nadie cae": "Published R: nothing falls in", "R corregido: absorción constante": "Corrected R: constant absorption", "24 números": "24 numbers", "4 filas × 6 columnas": "4 rows × 6 columns", "4 centros": "4 centers", "horizonte R": "horizon R", "Rocoso": "Rocky", "Supertierra": "Super-Earth", "Tipo Neptuno": "Neptune-like", "Gigante gaseoso": "Gas giant", "periodo": "period", "radio": "radius", "semieje": "semi-major axis", "crudo: el periodo domina": "raw: period dominates", "logaritmo": "logarithm", "estandarizado": "standardized", "más fría →": "cooler →", "más brillante ↑": "brighter ↑", "secuencia principal": "main sequence", "119 627 estrellas": "119,627 stars", "1 500 con clase limpia": "1,500 with a clean class", "300 exoplanetas": "300 exoplanets", "300 estrellas": "300 stars", "Agujero negro": "Black hole", "Genético": "Genetic", "Enjambre": "Swarm", "costo normalizado": "normalized cost", "iteraciones →": "iterations →", "Con k-means, 2014": "With k-means, 2014", "Vuelo de Lévy, 2019": "Lévy flight, 2019", "Multipoblación, 2023": "Multi-population, 2023", "Espiral logarítmica, 2024": "Logarithmic spiral, 2024", "Pausar": "Pause", "Ejecutar": "Run", "el mínimo": "the minimum"};let LANG=D.lang||'en';const tr=s=>LANG==='en'&&EN[s]!==undefined?EN[s]:s;const langFx=[];
 const labLayer=document.getElementById('labels');
 function lab(sc,text,fn,cls=''){const el=document.createElement('div');el.className='lab '+cls;el.textContent=tr(text);labLayer.appendChild(el);const o={el,fn,o:1,es:text};sc.labs.push(o);return o}
 
@@ -774,8 +790,8 @@ mk('pseudo',()=>{const s=base([-1.5,7,12],[-1.5,0,0]);const grid=new THREE.GridH
 
 // agrupamiento en vivo con el agujero negro (2D)
 function liveCluster(o){return slideEl=>{const s=base(o.cam||[0,-4,14],[0,0,0]);const grid=new THREE.GridHelper(14,14,0x2f2643,0x1e1730);grid.rotation.x=Math.PI/2;grid.position.z=-.05;s.g.add(grid);
- const P=o.gen(rng(o.seed||5));const n=P.X.length,k=P.k,sc=o.scale;const pts=Pts(n,o.size||1);P.X.forEach((x,i)=>pts.set(i,x[0]*sc,x[1]*sc,0));pts.dirty();s.g.add(pts);
- const cur=new Float32Array(n*3).fill(.6);const cr=crosses(k,.32);s.g.add(cr);const others=Pts((o.N-1)*k,1.2);s.g.add(others);const ring=wireSphere(0xffb25e,.3,1);s.g.add(ring);
+ const P=o.gen(rng(o.seed||5));const n=P.X.length,k=P.k,sc=o.scale;const pts=Pts(n,o.size||1,o.glow||1);P.X.forEach((x,i)=>pts.set(i,x[0]*sc,x[1]*sc,0));pts.dirty();s.g.add(pts);
+ const cur=new Float32Array(n*3).fill(.6);const cr=crosses(k,o.cross||.32);s.g.add(cr);const others=Pts((o.N-1)*k,o.osize||1.2,o.oglow||1);s.g.add(others);const ring=wireSphere(0xffb25e,.3,1);s.g.add(ring);
  const disp=new Float32Array(k*2),odisp=new Float32Array((o.N-1)*k*2);let st,it,kills,running=!!o.auto,acc=0,seed=o.seed||5,first=true;
  const q=sel=>slideEl.querySelector(sel),stat=(v,x)=>{const e=q(`[data-v=${v}]`);if(e)e.textContent=x};
  const bi=()=>{let b=0;for(let i=1;i<st.F.length;i++)if(st.F[i]<st.F[b])b=i;return b};
@@ -793,12 +809,31 @@ function liveCluster(o){return slideEl=>{const s=base(o.cam||[0,-4,14],[0,0,0]);
    const c=PAL[bj];for(let a=0;a<3;a++)cur[i*3+a]=mix(cur[i*3+a],c[a],.12);pts.col.set(cur.subarray(i*3,i*3+3),i*3)}pts.dirty(0,1,0);
   ring.position.set(disp[0]*sc,disp[1]*sc,0);ring.scale.setScalar(.22+.04*Math.sin(t*4));ring.rotation.z=t};return s}}
 const std2=X=>{for(let a=0;a<2;a++){let m=0;for(const x of X)m+=x[a];m/=X.length;let v=0;for(const x of X)v+=(x[a]-m)**2;v=Math.sqrt(v/X.length);for(const x of X)x[a]=(x[a]-m)/v}return X};
-mk('sim2d',liveCluster({N:10,maxIt:250,interval:.4,auto:true,loop:true,scale:2.3,size:3.4,seed:11,gen:R=>{const P=makeBlobs(R,240,4,2,.42);return{X:P.X,k:4,d:2}}}));
-mk('projP',liveCluster({N:15,maxIt:140,interval:.09,auto:true,scale:2.1,size:1.7,dec:0,seed:3,cam:[0,-3.5,14],gen:R=>{const C=[[-1.6,-.7,.5,.3,.25],[-.1,.7,.35,.6,.35],[1.4,-.4,.4,.35,.15],[2.2,1.5,.3,.5,.25]];const X=[];
+mk('sim2d',liveCluster({N:10,maxIt:250,interval:.4,auto:true,loop:true,scale:2.3,size:3.2,glow:1.70,osize:2.0,oglow:1.15,cross:.44,seed:11,gen:R=>{const P=makeBlobs(R,240,4,2,.42);return{X:P.X,k:4,d:2}}}));
+mk('projP',liveCluster({N:15,maxIt:140,interval:.09,auto:true,scale:2.1,size:1.6,glow:1.55,osize:1.9,oglow:1.10,cross:.40,dec:0,seed:3,cam:[0,-3.5,14],gen:R=>{const C=[[-1.6,-.7,.5,.3,.25],[-.1,.7,.35,.6,.35],[1.4,-.4,.4,.35,.15],[2.2,1.5,.3,.5,.25]];const X=[];
   for(let i=0;i<1500;i++){let u=R(),j=0;while(j<3&&u>C[j][4]){u-=C[j][4];j++}const c=C[j];X.push([c[0]+gauss(R)*c[2],c[1]+gauss(R)*c[3]])}return{X:std2(X),k:4,d:2}}}));
 function hrGen(R,n){const out=[];for(let i=0;i<n;i++){const u=R();let bv,M;if(u<.8){bv=-.3+2.1*Math.pow(R(),.75);M=.9+5.4*bv+gauss(R)*.45}else if(u<.93){bv=.8+R()*.8;M=-1.2+R()*2.6+gauss(R)*.3}
  else if(u<.95){bv=-.2+R()*2;M=-7+R()*3}else{bv=-.2+R()*.7;M=10+R()*3}out.push([bv,M])}return out}
-mk('projS',liveCluster({N:15,maxIt:140,interval:.09,auto:true,scale:2.1,size:1.7,dec:0,seed:9,cam:[0,-3.5,14],gen:R=>({X:std2(hrGen(R,1500).map(([b,M])=>[b,-M])),k:7,d:2})}));
+mk('projS',liveCluster({N:15,maxIt:140,interval:.09,auto:true,scale:2.1,size:1.6,glow:1.55,osize:1.9,oglow:1.10,cross:.40,dec:0,seed:9,cam:[0,-3.5,14],gen:R=>({X:std2(hrGen(R,1500).map(([b,M])=>[b,-M])),k:7,d:2})}));
+
+mk('paisaje',()=>{const s=base([0,5.6,13.5],[0,.4,0],{orbit:true,autoRot:true});
+ const G=44,SZ=5.4,geo=new THREE.BufferGeometry(),pos=[],col=[];
+ for(let i=0;i<G;i++)for(let j=0;j<G;j++){const x=(i/(G-1)-.5)*2*SZ,z=(j/(G-1)-.5)*2*SZ;
+  pos.push(x,.13*(x*x+z*z)-2.8,z);const t=cl(1-(x*x+z*z)/(SZ*SZ*2));
+  col.push(mix(.16,.52,t),mix(.15,.40,t),mix(.30,.78,t))}
+ const idx=[];for(let i=0;i<G-1;i++)for(let j=0;j<G-1;j++){const a=i*G+j,b=a+1,c=a+G,d=c+1;idx.push(a,c,b,b,c,d)}
+ geo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
+ geo.setAttribute('color',new THREE.Float32BufferAttribute(col,3));geo.setIndex(idx);
+ const malla=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({vertexColors:true,wireframe:true,transparent:true,opacity:.42}));
+ s.g.add(malla);
+ const bh=makeBH(.24);bh.position.set(0,-2.8,0);s.g.add(bh);
+ const N=18,p=Pts(N,2.6),est=[];s.g.add(p);
+ for(let i=0;i<N;i++){const a=rand(0,6.283),r=rand(1.4,4.6);
+  est.push({x:Math.cos(a)*r,z:Math.sin(a)*r,from:null});p.c(i,[.75,.86,1])}
+ const dY=(x,z)=>.13*(x*x+z*z)-2.8;
+ s.update=(t,dt)=>{for(let i=0;i<N;i++){const e=est[i];e.x*=.965;e.z*=.965;p.set(i,e.x,dY(e.x,e.z)+.06,e.z)}
+  p.dirty();s.g.rotation.y=Math.sin(t*.16)*.35;bh.disk.rotation.z+=dt*.6};
+ lab(s,'el mínimo',v=>v.set(0,-2.15,0),'cool');return s});
 
 mk('sim3d',slideEl=>{const s=base([7,5.5,11],[0,0,0],{orbit:true,autoRot:true});const N=8,SC3=3.2,f=x=>x[0]**2+x[1]**2+x[2]**2+.6;
  const box=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(3*SC3,3*SC3,3*SC3)),new THREE.LineBasicMaterial({color:0x3a2f4f,transparent:true,opacity:.8}));s.g.add(box);

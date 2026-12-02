@@ -9,7 +9,7 @@ compared it against a genetic algorithm, particle swarm optimisation and k-means
 
 ## One file, two languages
 
-`index.html` carries all 29 slides in Spanish and English. Spanish is the base text of the HTML;
+`index.html` carries all 30 slides in Spanish and English. Spanish is the base text of the HTML;
 every translatable element keeps its English version in `data-en`, and the button in the bottom bar
 flips between the two. The choice is remembered in `localStorage`.
 
@@ -27,9 +27,10 @@ flips between the two. The choice is remembered in `localStorage`.
 | L | switch language |
 | wheel / swipe | also advances |
 
-Slides 9 and 10 run the algorithm live (Run / One step / Reset). Slide 11 has the horizon slider,
-slide 13 switches between raw, logarithm and standardised, and slide 21 compares the curves of the
-four methods.
+The deck opens with the algorithm as a general optimiser, crosses to clustering on slide 6, and only
+then shows the data. Slides 5 and 11 run the algorithm live (Run / One step / Reset). Slide 12 has the
+horizon slider, slide 14 switches between raw, logarithm and standardised, slides 15 and 18 replay
+the clustering on each catalogue, and slide 22 compares the curves of the four methods.
 
 ## It does not start without internet
 
